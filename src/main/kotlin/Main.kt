@@ -67,7 +67,9 @@ fun runMenu (){
             6 -> searchByContent()
            10 -> addTrainer()
            11 -> listTrainers()
-
+           12 -> updateTrainer()
+           13 -> deleteTrainer()
+           14 -> searchTrainerByName()
         }
     } while (input != 0)
 }
@@ -200,5 +202,25 @@ fun updateTrainer() {
     } else {
         println("Not found")
     }
+}
+
+fun deleteTrainer() {
+    print("Enter ID to delete: ")
+    val id = readln().toInt()
+
+    if (trainerService.deleteTrainer(id)) {
+        println("Deleted")
+    } else {
+        println("Not found")
+    }
+}
+
+fun searchTrainerByName(){
+    val content = readNextLine("Enter search criteria: ")
+
+    if (content != ""){
+        trainerService.searchTrainersByContent(content).forEach {println(it)}
+    }
+
 }
 

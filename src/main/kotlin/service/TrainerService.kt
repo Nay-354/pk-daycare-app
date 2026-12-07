@@ -29,4 +29,12 @@ class TrainerService (serializerType: Serializer) {
         }
         return false
     }
+
+    fun deleteTrainer(id: Int): Boolean {
+        return trainers.removeIf { it.id == id }
+    }
+
+    fun searchTrainersByContent(content: String) = trainers
+        .filter { trainer -> ((trainer.name.contains(content, ignoreCase = true)))
+}
 }

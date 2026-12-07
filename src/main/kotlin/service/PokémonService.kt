@@ -45,6 +45,6 @@ class PokémonService(serializerType: Serializer) {
     }
 
     fun searchPokémonsByContent(content: String) = pokémons
-        .filter { note -> ((note.name.contains(content, ignoreCase = true)
-                || (note.type.contains(content, ignoreCase = true))))}
+        .filter { pokémon -> ((pokémon.name.contains(content, ignoreCase = true)
+                || (pokémon.type.contains(content, ignoreCase = true))))}
 }
