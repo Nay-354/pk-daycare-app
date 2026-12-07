@@ -15,4 +15,18 @@ class TrainerService (serializerType: Serializer) {
         trainer.id = getId()
         trainers.add(trainer)
     }
+
+    fun getTrainer(): List<Trainer> {
+        return trainers
+    }
+
+    fun updateTrainer(id: Int, updated: Trainer): Boolean {
+        val index = trainers.indexOfFirst { it.id == id }
+        if (index != -1) {
+            updated.id = id
+            trainers[index] = updated
+            return true
+        }
+        return false
+    }
 }

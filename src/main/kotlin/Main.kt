@@ -66,6 +66,7 @@ fun runMenu (){
             5 -> archivePokemon()
             6 -> searchByContent()
            10 -> addTrainer()
+           11 -> listTrainers()
 
         }
     } while (input != 0)
@@ -173,5 +174,31 @@ fun addTrainer() {
     )
 
     println("Trainer added")
+}
+
+fun listTrainers() {
+    println(trainerService.getTrainer())
+}
+
+fun updateTrainer() {
+    print("Enter ID to update: ")
+    val id = readln().toInt()
+
+    val name = readNextLine("Name: ") ?: ""
+
+    val birthday = readNextLine("Birthday: ") ?: ""
+
+    val category = readNextLine("Category: ") ?: ""
+
+    val costPerSession = readNextInt("Cost per session: ") ?: 0
+
+    val costPerSessionWithoutInsurance = readNextInt("Cost per session without insurance: ") ?: 0
+
+    val updated = Trainer(0, name, birthday, category, costPerSession, costPerSessionWithoutInsurance)
+    if (trainerService.updateTrainer(id, updated)) {
+        println("Updated")
+    } else {
+        println("Not found")
+    }
 }
 
