@@ -1,5 +1,7 @@
 import model.Pokémon
+import model.Trainer
 import service.PokémonService
+import service.TrainerService
 import utils.readNextInt
 import utils.readNextLine
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -8,7 +10,9 @@ import utils.readNextBoolean
 import java.io.File
 
 val pokemonFile = File("pokémon.json")
+val trainerFile = File("trainer.json")
 val pokemonService = PokémonService(JSONSerializer(pokemonFile))
+val trainerService = TrainerService(JSONSerializer(trainerFile))
 private val logger = KotlinLogging.logger {}
 
 
@@ -28,13 +32,21 @@ fun mainMenu(): Int {
  > ----------------------------------
  > |        POKÉMON DAYCARE APP         |
  > ----------------------------------
- > | POKÉMON MENU                      |
- > |   1) Add a note                |
- > |   2) List notes                |
- > |   3) Update a note             |
- > |   4) Delete a note             |
- > |   5) Archive a note            |
+ > | POKÉMON MENU                   |
+ > |   1) Add a Pokémon             |
+ > |   2) List Pokémons             |
+ > |   3) Update a Pokémon          |
+ > |   4) Delete a Pokémon          |
+ > |   5) Archive a Pokémon         |
  > |   6) Search by content         |
+ > ----------------------------------
+ > | TRAINER MENU                   |
+ > |   10) Add a Trainer            |
+ > |   11) List Trainers            |
+ > |   12) Update a Trainer         |
+ > |   13) Delete a Trainer         |
+ > |   14) Archive a Trainer        |
+ > |   15) Search by content        |
  > ----------------------------------
  > |   0) Exit                      |
  > ----------------------------------
@@ -53,6 +65,7 @@ fun runMenu (){
             4 -> deletePokemon()
             5 -> archivePokemon()
             6 -> searchByContent()
+           10 -> addTrainer()
 
         }
     } while (input != 0)
@@ -142,5 +155,23 @@ fun searchByContent(){
         pokemonService.searchPokémonsByContent(content).forEach {println(it)}
     }
 
+}
+
+fun addTrainer() {
+    val name = readNextLine("Name: ") ?: ""
+
+    val birthday = readNextLine("Birthday: ") ?: ""
+
+    val category = readNextLine("Category: ") ?: ""
+
+    val costPerSession = readNextInt("Cost per session: ") ?: 0
+
+    val costPerSessionWithoutInsurance = readNextInt("Cost per session without insurance: ") ?: 0
+
+    trainerService.addTrainer(
+        Trainer(0, name, birthday, category, costPerSession, costPerSessionWithoutInsurance)
+    )
+
+    println("Trainer added")
 }
 
