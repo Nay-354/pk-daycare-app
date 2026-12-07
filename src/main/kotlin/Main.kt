@@ -49,8 +49,8 @@ fun runMenu (){
         when(input) {
             1 -> addPokemon()
             2 -> listPokemons()
-//            3 -> updatePokémon()
-//            4 -> deletePokémon()
+            3 -> updatePokemon()
+            4 -> deletePokemon()
 //            5 -> archivePokémon()
 //            6 -> searchByContent()
 
@@ -82,5 +82,43 @@ fun addPokemon(){
 
 fun listPokemons() {
     println(pokemonService.getPokémon())
+}
+
+fun updatePokemon() {
+    print("Enter ID to update: ")
+    val id = readln().toInt()
+
+    val name = readNextLine("Name: ") ?: ""
+
+    val type = readNextLine("Type: ") ?: ""
+
+    val height = readNextInt("Height: ") ?: 1
+
+    val weight = readNextInt("Weight: ") ?: 1
+
+    val birthday = readNextLine("Birthday: ") ?: ""
+
+    val owner = readNextLine("Owner: ") ?: ""
+
+    val insurance = readNextBoolean("Insurance: ") ?: true
+
+    val updated = Pokémon(id, name, type, height, weight, birthday, owner, insurance)
+
+    if (pokemonService.updatePokémon(id, updated)) {
+        println("Updated")
+    } else {
+        println("Not found")
+    }
+}
+
+fun deletePokemon() {
+    print("Enter ID to delete: ")
+    val id = readln().toInt()
+
+    if (pokemonService.deletePokémon(id)) {
+        println("Deleted")
+    } else {
+        println("Not found")
+    }
 }
 
