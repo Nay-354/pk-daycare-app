@@ -18,9 +18,9 @@ package model
                     "$type | " +
                     "$height | " +
                     "$weight | " +
-                    "$birthday " +
-                    "$owner" +
-                    "$insurance" +
-                    "$isArchived"
+                    "$birthday | " +
+                    "$owner | " +
+                    "$insurance |" +
+                    "$isArchived |"
         }
     }
