@@ -48,7 +48,7 @@ fun runMenu (){
         input = mainMenu()
         when(input) {
             1 -> addPokemon()
-//            2 -> listPokémon()
+            2 -> listPokemons()
 //            3 -> updatePokémon()
 //            4 -> deletePokémon()
 //            5 -> archivePokémon()
@@ -78,5 +78,9 @@ fun addPokemon(){
     )
 
     println("Note added")
+}
+
+fun listPokemons() {
+    println(pokemonService.getPokémon())
 }
 

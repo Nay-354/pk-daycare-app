@@ -15,4 +15,9 @@ class PokémonService(serializerType: Serializer) {
         pokémon.id = getId()
         pokémons.add(pokémon)
     }
+
+    fun getPokémon(): List<Pokémon> {
+        return pokémons
+    }
+
 }
