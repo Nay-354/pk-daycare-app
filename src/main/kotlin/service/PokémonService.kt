@@ -33,4 +33,18 @@ class PokémonService(serializerType: Serializer) {
     fun deletePokémon(id: Int): Boolean {
         return pokémons.removeIf { it.id == id }
     }
+
+    fun archivePokémon(id: Int): Boolean {
+        for (pokémon in pokémons) {
+            if (pokémon.id == id && !pokémon.isArchived) {
+                pokémon.isArchived = true
+                return true
+            }
+        }
+        return false
+    }
+
+    fun searchPokémonsByContent(content: String) = pokémons
+        .filter { note -> ((note.name.contains(content, ignoreCase = true)
+                || (note.type.contains(content, ignoreCase = true))))}
 }

@@ -51,8 +51,8 @@ fun runMenu (){
             2 -> listPokemons()
             3 -> updatePokemon()
             4 -> deletePokemon()
-//            5 -> archivePokémon()
-//            6 -> searchByContent()
+            5 -> archivePokemon()
+            6 -> searchByContent()
 
         }
     } while (input != 0)
@@ -102,7 +102,9 @@ fun updatePokemon() {
 
     val insurance = readNextBoolean("Insurance: ") ?: true
 
-    val updated = Pokémon(id, name, type, height, weight, birthday, owner, insurance)
+    val isArchived = readNextBoolean("Is archived (y/n): ") ?: false
+
+    val updated = Pokémon(id, name, type, height, weight, birthday, owner, insurance, isArchived)
 
     if (pokemonService.updatePokémon(id, updated)) {
         println("Updated")
@@ -120,5 +122,25 @@ fun deletePokemon() {
     } else {
         println("Not found")
     }
+}
+
+fun archivePokemon() {
+    print("Enter ID to archive: ")
+    val id = readln().toInt()
+
+    if (pokemonService.archivePokémon(id)) {
+        println("Archived")
+    } else {
+        println("Not found")
+    }
+}
+
+fun searchByContent(){
+    val content = readNextLine("Enter search criteria: ")
+
+    if (content != ""){
+        pokemonService.searchPokémonsByContent(content).forEach {println(it)}
+    }
+
 }
 

@@ -9,7 +9,8 @@ package model
         var weight: Int = 0,
         var birthday: String = "",
         var owner: String = "",
-        var insurance: Boolean = false
+        var insurance: Boolean = false,
+        var isArchived: Boolean = false
     ){
         override fun toString(): String {
             return "$id : " +
@@ -19,6 +20,7 @@ package model
                     "$weight | " +
                     "$birthday " +
                     "$owner" +
-                    "$insurance"
+                    "$insurance" +
+                    "$isArchived"
         }
     }
