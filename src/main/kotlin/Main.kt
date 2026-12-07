@@ -1,11 +1,14 @@
 import model.Pokémon
+import service.PokémonService
 import utils.readNextInt
 import utils.readNextLine
 import io.github.oshai.kotlinlogging.KotlinLogging
+import persistence.JSONSerializer
 import utils.readNextBoolean
 import java.io.File
 
-val noteFile = File("notes.json")
+val pokemonFile = File("pokémon.json")
+val pokemonService = PokémonService(JSONSerializer(pokemonFile))
 private val logger = KotlinLogging.logger {}
 
 
@@ -13,19 +16,19 @@ private val logger = KotlinLogging.logger {}
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
-    logger.info { "Notes App Started" }
-    if (noteFile.exists())
+    logger.info { "Pokémon Daycare App Started" }
+//    if (pokemonFile.exists())
     runMenu()
-    logger.info { "Notes App Exiting" }
+    logger.info { "Pokémon Daycare App Exiting" }
 }
 
 
 fun mainMenu(): Int {
     print("""
  > ----------------------------------
- > |        NOTE KEEPER APP         |
+ > |        POKÉMON DAYCARE APP         |
  > ----------------------------------
- > | NOTE MENU                      |
+ > | POKÉMON MENU                      |
  > |   1) Add a note                |
  > |   2) List notes                |
  > |   3) Update a note             |
@@ -44,14 +47,36 @@ fun runMenu (){
     do {
         input = mainMenu()
         when(input) {
-            1 -> addPokémon()
-            2 -> listPokémon()
-            3 -> updatePokémon()
-            4 -> deletePokémon()
-            5 -> archivePokémon()
-            6 -> searchByContent()
+            1 -> addPokemon()
+//            2 -> listPokémon()
+//            3 -> updatePokémon()
+//            4 -> deletePokémon()
+//            5 -> archivePokémon()
+//            6 -> searchByContent()
 
         }
     } while (input != 0)
+}
+
+fun addPokemon(){
+    val name = readNextLine("Name: ") ?: ""
+
+    val type = readNextLine("Type: ") ?: ""
+
+    val height = readNextInt("Height: ") ?: 1
+
+    val weight = readNextInt("Weight: ") ?: 1
+
+    val birthday = readNextLine("Birthday: ") ?: ""
+
+    val owner = readNextLine("Owner: ") ?: ""
+
+    val insurance = readNextBoolean("Insurance: ") ?: true
+
+    pokemonService.addPokémon(
+        Pokémon(0, name, type, height, weight, birthday, owner, insurance)
+    )
+
+    println("Note added")
 }
 

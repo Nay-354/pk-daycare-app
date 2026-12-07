@@ -7,7 +7,7 @@ package model
         var type: String = "",
         var height: Int = 0,
         var weight: Int = 0,
-        var birthday: Int = 0,
+        var birthday: String = "",
         var owner: String = "",
         var insurance: Boolean = false
     ){
