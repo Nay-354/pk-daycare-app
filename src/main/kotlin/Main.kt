@@ -45,27 +45,11 @@ fun mainMenu(): Int {
                  ' - - - '
  > ----------------------------------
  > | POKÉMON MENU                       |
- > |   1) Add a Pokémon                 |
- > |   2) List Pokémons                 |
- > |   3) Update a Pokémon              |
- > |   4) Delete a Pokémon              |
- > |   5) Archive a Pokémon             |
- > |   6) Search by content             |
- > ----------------------------------
- > | TRAINER MENU                       |
- > |   10) Add a Trainer                |
- > |   11) Add Pokémon to Trainer       |
- > |   12) Remove Pokémon from Trainer  |
- > |   13) Update Session               |
- > |   14) View Pokémon with a trainer  |
- > |   15) Show Cost                    |
- > |   16) List Trainers                |
- > |   17) Update a Trainer             |
- > |   18) Delete a Trainer             |
- > |   19) Search by content            |
- > ----------------------------------
- > |   20) Save                         |
- > |   21) Load                         |
+ > |   1) Go To Pokémon Menu            |
+ > |   2) Go To Trainer Menu            |
+ > |   3) Go To PokémonTrainer Menu     |
+ > |   4) Save                          |
+ > |   5) Load                          |
  > ----------------------------------
  > |   0) Exit                          |
  > ----------------------------------
@@ -78,26 +62,41 @@ fun runMenu (){
     do {
         input = mainMenu()
         when(input) {
-            1 -> addPokemon()
-            2 -> listPokemons()
-            3 -> updatePokemon()
-            4 -> deletePokemon()
-            5 -> archivePokemon()
-            6 -> searchByContent()
-           10 -> addTrainer()
-           11 -> addPokemonToTrainer()
-           12 -> removePokemonFromTrainer()
-           13 -> updatePokemonTrainer()
-           14 -> getPokemonsForTrainers()
-           15 -> showCost()
-           16 -> listTrainers()
-           17 -> updateTrainer()
-           18 -> deleteTrainer()
-           19 -> searchTrainerByName()
-           20 -> save()
-           21 -> load()
+            1 -> runPokémonMenu()
+            2 -> runTrainerMenu()
+            3 -> runTrainerMenu()
+            4 -> save()
+            5 -> load()
         }
     } while (input != 0)
+}
+
+fun pokémonMenu(): Int {
+    print("""
+ > ----------------------------------
+ >               _ - - - _
+             - '          ' -
+            -                 -
+           - - - - - - - - - - - 
+ > |        POKÉMON DAYCARE APP         |
+ > |      - - - - - (O) - - - - -       |
+           -                   -
+            -                 -
+              - _         _ -
+                 ' - - - '
+ > ----------------------------------
+ > | POKÉMON MENU                       |
+ > |   1) Add a Pokémon                 |
+ > |   2) List Pokémons                 |
+ > |   3) Update a Pokémon              |
+ > |   4) Delete a Pokémon              |
+ > |   5) Archive a Pokémon             |
+ > |   6) Search by content             |
+ > ----------------------------------
+ > |   0) Exit                          |
+ > ----------------------------------
+ > ==>> """.trimMargin(">"))
+    return readNextInt("==>> ")
 }
 
 fun runPokémonMenu (){
@@ -116,6 +115,61 @@ fun runPokémonMenu (){
     } while (input != 0)
 }
 
+fun trainerMenu(): Int {
+    print("""
+ > ----------------------------------
+ >               _ - - - _
+             - '          ' -
+            -                 -
+           - - - - - - - - - - - 
+ > |        POKÉMON DAYCARE APP         |
+ > |      - - - - - (O) - - - - -       |
+           -                   -
+            -                 -
+              - _         _ -
+                 ' - - - '
+ > ----------------------------------
+ > | TRAINER MENU                       |
+ > |   1) Add a Trainer                 |
+ > |   2) List Trainers                 |
+ > |   3) Update a Trainer              |
+ > |   4) Delete a Trainer              |
+ > |   5) Search by content             |
+ > ----------------------------------
+ > |   0) Exit                          |
+ > ----------------------------------
+ > ==>> """.trimMargin(">"))
+    return readNextInt("==>> ")
+}
+
+fun pokémonTrainerMenu(): Int {
+    print("""
+ > ----------------------------------
+ >               _ - - - _
+             - '          ' -
+            -                 -
+           - - - - - - - - - - - 
+ > |        POKÉMON DAYCARE APP         |
+ > |      - - - - - (O) - - - - -       |
+           -                   -
+            -                 -
+              - _         _ -
+                 ' - - - '
+ > ----------------------------------
+ > | POKÉMONTRAINER MENU                       |
+
+ > |   11) Add Pokémon to Trainer       |
+ > |   12) Remove Pokémon from Trainer  |
+ > |   13) Update Session               |
+ > |   14) View Pokémon with a trainer  |
+ > |   15) Show Cost                    |
+ > ----------------------------------
+ > |   0) Exit                          |
+ > ----------------------------------
+ > ==>> """.trimMargin(">"))
+    return readNextInt("==>> ")
+}
+
 fun runTrainerMenu (){
     var input : Int
     do {
@@ -127,6 +181,22 @@ fun runTrainerMenu (){
             4 -> updateTrainer()
             5 -> deleteTrainer()
             6 -> searchTrainerByName()
+            0 -> {}
+        }
+    } while (input != 0)
+}
+
+fun runPokémonTrainerMenu (){
+    var input : Int
+    do {
+        input = pokémonTrainerMenu()
+        when(input) {
+            11 -> addPokemonToTrainer()
+            12 -> removePokemonFromTrainer()
+            13 -> updatePokemonTrainer()
+            14 -> getPokemonsForTrainers()
+            15 -> showCost()
+             0 -> {}
         }
     } while (input != 0)
 }
