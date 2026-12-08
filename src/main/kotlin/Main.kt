@@ -175,12 +175,11 @@ fun runTrainerMenu (){
     do {
         input = trainerMenu()
         when(input) {
-            1 -> addPokemon()
-            2 -> addTrainer()
-            3 -> listTrainers()
-            4 -> updateTrainer()
-            5 -> deleteTrainer()
-            6 -> searchTrainerByName()
+            1 -> addTrainer()
+            2 -> listTrainers()
+            3 -> updateTrainer()
+            4 -> deleteTrainer()
+            5 -> searchTrainerByName()
             0 -> {}
         }
     } while (input != 0)
