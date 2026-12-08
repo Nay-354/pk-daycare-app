@@ -1,7 +1,9 @@
 import model.Pokémon
 import model.Trainer
+import model.PokémonTrainer
 import service.PokémonService
 import service.TrainerService
+import service.PokémonTrainerService
 import utils.readNextInt
 import utils.readNextLine
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -13,6 +15,7 @@ val pokemonFile = File("pokémon.json")
 val trainerFile = File("trainer.json")
 val pokemonService = PokémonService(JSONSerializer(pokemonFile))
 val trainerService = TrainerService(JSONSerializer(trainerFile))
+val pokemonTrainerService = PokémonTrainerService(JSONSerializer(File("pokémonTrainerFile.json")))
 private val logger = KotlinLogging.logger {}
 
 
@@ -32,23 +35,26 @@ fun mainMenu(): Int {
  > ----------------------------------
  > |        POKÉMON DAYCARE APP         |
  > ----------------------------------
- > | POKÉMON MENU                   |
- > |   1) Add a Pokémon             |
- > |   2) List Pokémons             |
- > |   3) Update a Pokémon          |
- > |   4) Delete a Pokémon          |
- > |   5) Archive a Pokémon         |
- > |   6) Search by content         |
+ > | POKÉMON MENU                       |
+ > |   1) Add a Pokémon                 |
+ > |   2) List Pokémons                 |
+ > |   3) Update a Pokémon              |
+ > |   4) Delete a Pokémon              |
+ > |   5) Archive a Pokémon             |
+ > |   6) Search by content             |
  > ----------------------------------
- > | TRAINER MENU                   |
- > |   10) Add a Trainer            |
- > |   11) List Trainers            |
- > |   12) Update a Trainer         |
- > |   13) Delete a Trainer         |
- > |   14) Archive a Trainer        |
- > |   15) Search by content        |
+ > | TRAINER MENU                       |
+ > |   10) Add a Trainer                |
+ > |   11) Add Pokémon to Trainer       |
+ > |   12) Remove Pokémon from Trainer  |
+ > |   13) View Pokémon with a trainer  |
+ > |   14) List Trainers                |
+ > |   15) Update a Trainer             |
+ > |   16) Delete a Trainer             |
+ > |   17) Archive a Trainer            |
+ > |   18) Search by content            |
  > ----------------------------------
- > |   0) Exit                      |
+ > |   0) Exit                          |
  > ----------------------------------
  > ==>> """.trimMargin(">"))
     return readNextInt("==>> ")
@@ -66,10 +72,13 @@ fun runMenu (){
             5 -> archivePokemon()
             6 -> searchByContent()
            10 -> addTrainer()
-           11 -> listTrainers()
-           12 -> updateTrainer()
-           13 -> deleteTrainer()
-           14 -> searchTrainerByName()
+           11 -> addPokemonToTrainer()
+           12 -> removePokemonFromTrainer()
+           13 -> getPokemonsForTrainers()
+           14 -> listTrainers()
+           15 -> updateTrainer()
+           16 -> deleteTrainer()
+           17 -> searchTrainerByName()
         }
     } while (input != 0)
 }
@@ -222,5 +231,53 @@ fun searchTrainerByName(){
         trainerService.searchTrainersByContent(content).forEach {println(it)}
     }
 
+}
+
+fun addPokemonToTrainer(){
+    val trainerId = readNextInt("Enter Trainer ID:")
+    if (trainerService.findTrainerById(trainerId) != null) {
+        val pokemonId = readNextInt("Enter Pokémon ID:")
+        if (pokemonService.findPokémonById(pokemonId) != null) {
+            if (pokemonTrainerService.addPokémonToTrainer(trainerId, pokemonId)) {
+                println("Added")
+            }
+            else{
+                println("Item is already added to Note")
+            }
+        }
+        else{
+            println("Item not found")
+        }
+    } else {
+        println("Note not found")
+    }
+}
+
+fun removePokemonFromTrainer(){
+    val trainerId = readNextInt("Enter Trainer ID:")
+    if (trainerService.findTrainerById(trainerId) != null) {
+        val pokemonId = readNextInt("Enter Pokémon ID:")
+        if (pokemonService.findPokémonById(pokemonId) != null) {
+            if (pokemonTrainerService.removePokémonFromTrainer(trainerId, pokemonId)) {
+                println("Removed")
+            }
+            else{
+                println("Pokémon is not linked to this Trainer")
+            }
+        }
+        else{
+            println("Pokémon not found")
+        }
+    } else {
+        println("Trainer not found")
+    }
+}
+
+fun getPokemonsForTrainers(){
+    val id = readNextInt("Enter Note ID: ")
+    val pokemonsIds = pokemonTrainerService.getPokémonIdsForTrainer(id)
+    if (pokemonsIds.isNotEmpty()){
+        pokemonsIds.forEach { pokemonId -> println(pokemonService.findPokémonById(pokemonId)) }
+    }
 }
 

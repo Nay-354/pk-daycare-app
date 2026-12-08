@@ -20,6 +20,10 @@ class PokémonService(serializerType: Serializer) {
         return pokémons
     }
 
+    fun findPokémonById(id: Int): Pokémon? {
+        return pokémons.find { it.id == id }
+    }
+
     fun updatePokémon(id: Int, updated: Pokémon): Boolean {
         val index = pokémons.indexOfFirst { it.id == id }
         if (index != -1) {

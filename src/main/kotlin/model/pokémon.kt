@@ -11,16 +11,4 @@ package model
         var owner: String = "",
         var insurance: Boolean = false,
         var isArchived: Boolean = false
-    ){
-        override fun toString(): String {
-            return "$id : " +
-                    "$name | " +
-                    "$type | " +
-                    "$height | " +
-                    "$weight | " +
-                    "$birthday | " +
-                    "$owner | " +
-                    "$insurance |" +
-                    "$isArchived |"
-        }
-    }
+    )
