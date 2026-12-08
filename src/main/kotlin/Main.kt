@@ -64,7 +64,7 @@ fun runMenu (){
         when(input) {
             1 -> runPokémonMenu()
             2 -> runTrainerMenu()
-            3 -> runTrainerMenu()
+            3 -> runPokémonTrainerMenu()
             4 -> save()
             5 -> load()
         }
