@@ -1,0 +1,22 @@
+package service
+
+import model.Pokémon
+import model.PokémonTrainer
+import persistence.Serializer
+
+class PokémonTrainerService (serializerType: Serializer) {
+    private var serializer: Serializer = serializerType
+    private var pokémonTrainers = ArrayList<PokémonTrainer>()
+
+    fun addPokémonToTrainer(trainerId: Int, pokemonId: Int): Boolean {
+        if (pokémonTrainers.any {
+                it.trainerId == trainerId && it.pokemonId == pokemonId
+            }) {
+            return false
+        }
+        pokémonTrainers.add(
+            PokémonTrainer(trainerId, pokemonId)
+        )
+        return true
+    }
+}

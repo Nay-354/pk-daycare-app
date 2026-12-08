@@ -20,6 +20,10 @@ class TrainerService (serializerType: Serializer) {
         return trainers
     }
 
+    fun findTrainerById(id: Int): Trainer? {
+        return trainers.find { it.id == id }
+    }
+
     fun updateTrainer(id: Int, updated: Trainer): Boolean {
         val index = trainers.indexOfFirst { it.id == id }
         if (index != -1) {

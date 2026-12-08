@@ -1,7 +1,9 @@
 import model.Pokémon
 import model.Trainer
+import model.PokémonTrainer
 import service.PokémonService
 import service.TrainerService
+import service.PokémonTrainerService
 import utils.readNextInt
 import utils.readNextLine
 import io.github.oshai.kotlinlogging.KotlinLogging
@@ -13,6 +15,7 @@ val pokemonFile = File("pokémon.json")
 val trainerFile = File("trainer.json")
 val pokemonService = PokémonService(JSONSerializer(pokemonFile))
 val trainerService = TrainerService(JSONSerializer(trainerFile))
+val pokemonTrainerService = PokémonTrainerService(JSONSerializer(File("pokémonTrainerFile.json")))
 private val logger = KotlinLogging.logger {}
 
 
@@ -39,6 +42,7 @@ fun mainMenu(): Int {
  > |   4) Delete a Pokémon          |
  > |   5) Archive a Pokémon         |
  > |   6) Search by content         |
+ > |   7) Add Pokémon to Trainer    |
  > ----------------------------------
  > | TRAINER MENU                   |
  > |   10) Add a Trainer            |
@@ -222,5 +226,25 @@ fun searchTrainerByName(){
         trainerService.searchTrainersByContent(content).forEach {println(it)}
     }
 
+}
+
+fun addPokemonToTrainer(){
+    val trainerId = readNextInt("Enter Trainer ID:")
+    if (trainerService.findTrainerById(trainerId) != null) {
+        val pokemonId = readNextInt("Enter Pokémon ID:")
+        if (pokemonService.findPokémonById(pokemonId) != null) {
+            if (pokemonTrainerService.addPokémonToTrainer(trainerId, pokemonId)) {
+                println("Added")
+            }
+            else{
+                println("Item is already added to Note")
+            }
+        }
+        else{
+            println("Item not found")
+        }
+    } else {
+        println("Note not found")
+    }
 }
 
