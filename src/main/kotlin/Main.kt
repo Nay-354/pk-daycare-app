@@ -156,13 +156,13 @@ fun pokémonTrainerMenu(): Int {
               - _         _ -
                  ' - - - '
  > ----------------------------------
- > | POKÉMONTRAINER MENU                       |
+ > | POKÉMONTRAINER MENU                |
 
- > |   11) Add Pokémon to Trainer       |
- > |   12) Remove Pokémon from Trainer  |
- > |   13) Update Session               |
- > |   14) View Pokémon with a trainer  |
- > |   15) Show Cost                    |
+ > |   1) Add Pokémon to Trainer        |
+ > |   2) Remove Pokémon from Trainer   |
+ > |   3) Update Session                |
+ > |   4) View Pokémon with a trainer   |
+ > |   5) Show Cost                     |
  > ----------------------------------
  > |   0) Exit                          |
  > ----------------------------------
@@ -190,11 +190,11 @@ fun runPokémonTrainerMenu (){
     do {
         input = pokémonTrainerMenu()
         when(input) {
-            11 -> addPokemonToTrainer()
-            12 -> removePokemonFromTrainer()
-            13 -> updatePokemonTrainer()
-            14 -> getPokemonsForTrainers()
-            15 -> showCost()
+            1 -> addPokemonToTrainer()
+            2 -> removePokemonFromTrainer()
+            3 -> updatePokemonTrainer()
+            4 -> getPokemonsForTrainers()
+            5 -> showCost()
              0 -> {}
         }
     } while (input != 0)
