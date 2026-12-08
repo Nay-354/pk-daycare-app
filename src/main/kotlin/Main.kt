@@ -288,7 +288,7 @@ fun removePokemonFromTrainer(){
 }
 
 fun getPokemonsForTrainers(){
-    val id = readNextInt("Enter Note ID: ")
+    val id = readNextInt("Enter Trainer ID: ")
     val pokemonsIds = pokemonTrainerService.getPokémonIdsForTrainer(id)
     if (pokemonsIds.isNotEmpty()){
         pokemonsIds.forEach { pokemonId -> println(pokemonService.findPokémonById(pokemonId)) }
@@ -299,6 +299,7 @@ fun save(){
     try {
         pokemonService.store()
         trainerService.store()
+        pokemonTrainerService.store()
     } catch (e: Exception) {
         System.err.println("Error writing to file: $e")
     }
@@ -308,6 +309,7 @@ fun load() {
     try {
         pokemonService.load()
         trainerService.load()
+        pokemonTrainerService.load()
     } catch (e: Exception) {
         System.err.println("Error reading from file: $e")
     }
