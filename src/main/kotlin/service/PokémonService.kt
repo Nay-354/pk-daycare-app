@@ -51,4 +51,17 @@ class PokémonService(serializerType: Serializer) {
     fun searchPokémonsByContent(content: String) = pokémons
         .filter { pokémon -> ((pokémon.name.contains(content, ignoreCase = true)
                 || (pokémon.type.contains(content, ignoreCase = true))))}
+
+
+    fun load(){
+        val array = serializer.read(Array<Pokémon>::class.java)
+        pokémons = array.toCollection(ArrayList())
+        lastId = (pokémons.maxOfOrNull { it.id }?:-1) + 1
+    }
+
+    fun store() {
+        serializer.write(pokémons)
+
+    }
 }
+
