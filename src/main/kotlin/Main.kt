@@ -298,6 +298,7 @@ fun getPokemonsForTrainers(){
 fun save(){
     try {
         pokemonService.store()
+        trainerService.store()
     } catch (e: Exception) {
         System.err.println("Error writing to file: $e")
     }
@@ -306,6 +307,7 @@ fun save(){
 fun load() {
     try {
         pokemonService.load()
+        trainerService.load()
     } catch (e: Exception) {
         System.err.println("Error reading from file: $e")
     }
