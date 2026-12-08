@@ -56,13 +56,13 @@ fun mainMenu(): Int {
  > |   10) Add a Trainer                |
  > |   11) Add Pokémon to Trainer       |
  > |   12) Remove Pokémon from Trainer  |
- > |   12) Update Session               |
- > |   13) View Pokémon with a trainer  |
- > |   14) List Trainers                |
- > |   15) Update a Trainer             |
- > |   16) Delete a Trainer             |
- > |   17) Archive a Trainer            |
- > |   18) Search by content            |
+ > |   13) Update Session               |
+ > |   14) View Pokémon with a trainer  |
+ > |   15) Show Cost                    |
+ > |   16) List Trainers                |
+ > |   17) Update a Trainer             |
+ > |   18) Delete a Trainer             |
+ > |   19) Search by content            |
  > ----------------------------------
  > |   20) Save                         |
  > |   21) Load                         |
@@ -89,12 +89,44 @@ fun runMenu (){
            12 -> removePokemonFromTrainer()
            13 -> updatePokemonTrainer()
            14 -> getPokemonsForTrainers()
-           15 -> listTrainers()
-           16 -> updateTrainer()
-           17 -> deleteTrainer()
-           18 -> searchTrainerByName()
+           15 -> showCost()
+           16 -> listTrainers()
+           17 -> updateTrainer()
+           18 -> deleteTrainer()
+           19 -> searchTrainerByName()
            20 -> save()
            21 -> load()
+        }
+    } while (input != 0)
+}
+
+fun runPokémonMenu (){
+    var input : Int
+    do {
+        input = pokémonMenu()
+        when(input) {
+            1 -> addPokemon()
+            2 -> listPokemons()
+            3 -> updatePokemon()
+            4 -> deletePokemon()
+            5 -> archivePokemon()
+            6 -> searchByContent()
+            0 -> {}
+        }
+    } while (input != 0)
+}
+
+fun runTrainerMenu (){
+    var input : Int
+    do {
+        input = trainerMenu()
+        when(input) {
+            1 -> addPokemon()
+            2 -> addTrainer()
+            3 -> listTrainers()
+            4 -> updateTrainer()
+            5 -> deleteTrainer()
+            6 -> searchTrainerByName()
         }
     } while (input != 0)
 }
@@ -311,6 +343,24 @@ fun updatePokemonTrainer(){
             else{
                 println("Pokémon is not linked to this Trainer")
             }
+        }
+        else{
+            println("Pokémon not found")
+        }
+    } else {
+        println("Trainer not found")
+    }
+}
+
+fun showCost(){
+    val trainerId = readNextInt("Enter Trainer ID:")
+    val trainer = trainerService.findTrainerById(trainerId)
+    if (trainer != null) {
+        val pokemonId = readNextInt("Enter Pokémon ID:")
+        val pokemon = pokemonService.findPokémonById(pokemonId)
+        if (pokemon != null) {
+            val cost = pokemonTrainerService.calculateCost(trainer, pokemon)
+            println("Total cost: $cost")
         }
         else{
             println("Pokémon not found")
