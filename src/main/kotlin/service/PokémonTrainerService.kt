@@ -1,6 +1,7 @@
 package service
 
 import model.Pokémon
+import model.Trainer
 import model.PokémonTrainer
 import persistence.Serializer
 
@@ -26,11 +27,37 @@ class PokémonTrainerService (serializerType: Serializer) {
         }
     }
 
+    fun updatePokémonToTrainer(trainerId: Int, pokemonId: Int, isComplete: Boolean, isPaid: Boolean): Boolean {
+        val link = pokémonTrainers.find {
+            it.trainerId == trainerId && it.pokemonId == pokemonId
+        } ?: return false
+
+        link.isComplete = isComplete
+        link.isPaid = isPaid
+        return true
+    }
+
     fun getPokémonIdsForTrainer(trainerId: Int): List<Int> {
         return pokémonTrainers
 
             .filter { it.trainerId == trainerId }
             .map { it.pokemonId }
+    }
+
+    fun calculateCost(trainer: Trainer, pokemon: Pokémon): Int {
+        val ratePerSession = if (pokemon.insurance) {
+            trainer.costPerSession
+        } else {
+            trainer.costPerSessionWithoutInsurance
+        }
+
+        val completedSessions = pokémonTrainers.count {
+            it.trainerId == trainer.id &&
+                    it.pokemonId == pokemon.id &&
+                    it.isComplete
+        }
+
+        return ratePerSession * completedSessions
     }
 
     fun load(){

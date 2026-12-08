@@ -56,6 +56,7 @@ fun mainMenu(): Int {
  > |   10) Add a Trainer                |
  > |   11) Add Pokémon to Trainer       |
  > |   12) Remove Pokémon from Trainer  |
+ > |   12) Update Session               |
  > |   13) View Pokémon with a trainer  |
  > |   14) List Trainers                |
  > |   15) Update a Trainer             |
@@ -86,11 +87,12 @@ fun runMenu (){
            10 -> addTrainer()
            11 -> addPokemonToTrainer()
            12 -> removePokemonFromTrainer()
-           13 -> getPokemonsForTrainers()
-           14 -> listTrainers()
-           15 -> updateTrainer()
-           16 -> deleteTrainer()
-           17 -> searchTrainerByName()
+           13 -> updatePokemonTrainer()
+           14 -> getPokemonsForTrainers()
+           15 -> listTrainers()
+           16 -> updateTrainer()
+           17 -> deleteTrainer()
+           18 -> searchTrainerByName()
            20 -> save()
            21 -> load()
         }
@@ -292,6 +294,29 @@ fun getPokemonsForTrainers(){
     val pokemonsIds = pokemonTrainerService.getPokémonIdsForTrainer(id)
     if (pokemonsIds.isNotEmpty()){
         pokemonsIds.forEach { pokemonId -> println(pokemonService.findPokémonById(pokemonId)) }
+    }
+}
+
+fun updatePokemonTrainer(){
+    val trainerId = readNextInt("Enter Trainer ID:")
+    if (trainerService.findTrainerById(trainerId) != null) {
+        val pokemonId = readNextInt("Enter Pokémon ID:")
+        if (pokemonService.findPokémonById(pokemonId) != null) {
+            val isComplete = readNextBoolean("Is complete: ") ?: false
+            val isPaid = readNextBoolean("Is paid: ") ?: false
+
+            if (pokemonTrainerService.updatePokémonToTrainer(trainerId, pokemonId, isComplete, isPaid)) {
+                println("Updated")
+            }
+            else{
+                println("Pokémon is not linked to this Trainer")
+            }
+        }
+        else{
+            println("Pokémon not found")
+        }
+    } else {
+        println("Trainer not found")
     }
 }
 
