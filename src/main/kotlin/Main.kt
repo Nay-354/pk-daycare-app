@@ -35,24 +35,25 @@ fun mainMenu(): Int {
  > ----------------------------------
  > |        POKÉMON DAYCARE APP         |
  > ----------------------------------
- > | POKÉMON MENU                   |
- > |   1) Add a Pokémon             |
- > |   2) List Pokémons             |
- > |   3) Update a Pokémon          |
- > |   4) Delete a Pokémon          |
- > |   5) Archive a Pokémon         |
- > |   6) Search by content         |
- > |   7) Add Pokémon to Trainer    |
+ > | POKÉMON MENU                       |
+ > |   1) Add a Pokémon                 |
+ > |   2) List Pokémons                 |
+ > |   3) Update a Pokémon              |
+ > |   4) Delete a Pokémon              |
+ > |   5) Archive a Pokémon             |
+ > |   6) Search by content             |
  > ----------------------------------
- > | TRAINER MENU                   |
- > |   10) Add a Trainer            |
- > |   11) List Trainers            |
- > |   12) Update a Trainer         |
- > |   13) Delete a Trainer         |
- > |   14) Archive a Trainer        |
- > |   15) Search by content        |
+ > | TRAINER MENU                       |
+ > |   10) Add a Trainer                |
+ > |   11) Add Pokémon to Trainer       |
+ > |   12) View Pokémon with a trainer  |
+ > |   12) List Trainers                |
+ > |   13) Update a Trainer             |
+ > |   14) Delete a Trainer             |
+ > |   15) Archive a Trainer            |
+ > |   16) Search by content            |
  > ----------------------------------
- > |   0) Exit                      |
+ > |   0) Exit                          |
  > ----------------------------------
  > ==>> """.trimMargin(">"))
     return readNextInt("==>> ")
@@ -70,10 +71,12 @@ fun runMenu (){
             5 -> archivePokemon()
             6 -> searchByContent()
            10 -> addTrainer()
-           11 -> listTrainers()
-           12 -> updateTrainer()
-           13 -> deleteTrainer()
-           14 -> searchTrainerByName()
+           11 -> addPokemonToTrainer()
+           12 -> getPokemonsForTrainers()
+           13 -> listTrainers()
+           14 -> updateTrainer()
+           15 -> deleteTrainer()
+           16 -> searchTrainerByName()
         }
     } while (input != 0)
 }
@@ -245,6 +248,14 @@ fun addPokemonToTrainer(){
         }
     } else {
         println("Note not found")
+    }
+}
+
+fun getPokemonsForTrainers(){
+    val id = readNextInt("Enter Note ID: ")
+    val pokemonsIds = pokemonTrainerService.getPokémonIdsForTrainer(id)
+    if (pokemonsIds.isNotEmpty()){
+        pokemonsIds.forEach { pokemonId -> println(pokemonService.findPokémonById(pokemonId)) }
     }
 }
 

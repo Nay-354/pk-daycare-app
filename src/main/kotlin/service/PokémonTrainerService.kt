@@ -19,4 +19,11 @@ class PokémonTrainerService (serializerType: Serializer) {
         )
         return true
     }
+
+    fun getPokémonIdsForTrainer(trainerId: Int): List<Int> {
+        return pokémonTrainers
+
+            .filter { it.trainerId == trainerId }
+            .map { it.pokemonId }
+    }
 }
