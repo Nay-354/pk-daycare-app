@@ -46,12 +46,13 @@ fun mainMenu(): Int {
  > | TRAINER MENU                       |
  > |   10) Add a Trainer                |
  > |   11) Add Pokémon to Trainer       |
- > |   12) View Pokémon with a trainer  |
- > |   12) List Trainers                |
- > |   13) Update a Trainer             |
- > |   14) Delete a Trainer             |
- > |   15) Archive a Trainer            |
- > |   16) Search by content            |
+ > |   12) Remove Pokémon from Trainer  |
+ > |   13) View Pokémon with a trainer  |
+ > |   14) List Trainers                |
+ > |   15) Update a Trainer             |
+ > |   16) Delete a Trainer             |
+ > |   17) Archive a Trainer            |
+ > |   18) Search by content            |
  > ----------------------------------
  > |   0) Exit                          |
  > ----------------------------------
@@ -72,11 +73,12 @@ fun runMenu (){
             6 -> searchByContent()
            10 -> addTrainer()
            11 -> addPokemonToTrainer()
-           12 -> getPokemonsForTrainers()
-           13 -> listTrainers()
-           14 -> updateTrainer()
-           15 -> deleteTrainer()
-           16 -> searchTrainerByName()
+           12 -> removePokemonFromTrainer()
+           13 -> getPokemonsForTrainers()
+           14 -> listTrainers()
+           15 -> updateTrainer()
+           16 -> deleteTrainer()
+           17 -> searchTrainerByName()
         }
     } while (input != 0)
 }
@@ -248,6 +250,26 @@ fun addPokemonToTrainer(){
         }
     } else {
         println("Note not found")
+    }
+}
+
+fun removePokemonFromTrainer(){
+    val trainerId = readNextInt("Enter Trainer ID:")
+    if (trainerService.findTrainerById(trainerId) != null) {
+        val pokemonId = readNextInt("Enter Pokémon ID:")
+        if (pokemonService.findPokémonById(pokemonId) != null) {
+            if (pokemonTrainerService.removePokémonFromTrainer(trainerId, pokemonId)) {
+                println("Removed")
+            }
+            else{
+                println("Pokémon is not linked to this Trainer")
+            }
+        }
+        else{
+            println("Pokémon not found")
+        }
+    } else {
+        println("Trainer not found")
     }
 }
 

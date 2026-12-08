@@ -20,6 +20,12 @@ class PokémonTrainerService (serializerType: Serializer) {
         return true
     }
 
+    fun removePokémonFromTrainer(trainerId: Int, pokemonId: Int): Boolean {
+        return pokémonTrainers.removeIf {
+            it.trainerId == trainerId && it.pokemonId == pokemonId
+        }
+    }
+
     fun getPokémonIdsForTrainer(trainerId: Int): List<Int> {
         return pokémonTrainers
 
@@ -27,3 +33,4 @@ class PokémonTrainerService (serializerType: Serializer) {
             .map { it.pokemonId }
     }
 }
+
