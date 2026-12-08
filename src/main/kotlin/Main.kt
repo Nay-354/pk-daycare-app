@@ -45,26 +45,11 @@ fun mainMenu(): Int {
                  ' - - - '
  > ----------------------------------
  > | POKÉMON MENU                       |
- > |   1) Add a Pokémon                 |
- > |   2) List Pokémons                 |
- > |   3) Update a Pokémon              |
- > |   4) Delete a Pokémon              |
- > |   5) Archive a Pokémon             |
- > |   6) Search by content             |
- > ----------------------------------
- > | TRAINER MENU                       |
- > |   10) Add a Trainer                |
- > |   11) Add Pokémon to Trainer       |
- > |   12) Remove Pokémon from Trainer  |
- > |   13) View Pokémon with a trainer  |
- > |   14) List Trainers                |
- > |   15) Update a Trainer             |
- > |   16) Delete a Trainer             |
- > |   17) Archive a Trainer            |
- > |   18) Search by content            |
- > ----------------------------------
- > |   20) Save                         |
- > |   21) Load                         |
+ > |   1) Go To Pokémon Menu            |
+ > |   2) Go To Trainer Menu            |
+ > |   3) Go To PokémonTrainer Menu     |
+ > |   4) Save                          |
+ > |   5) Load                          |
  > ----------------------------------
  > |   0) Exit                          |
  > ----------------------------------
@@ -77,22 +62,141 @@ fun runMenu (){
     do {
         input = mainMenu()
         when(input) {
+            1 -> runPokémonMenu()
+            2 -> runTrainerMenu()
+            3 -> runTrainerMenu()
+            4 -> save()
+            5 -> load()
+        }
+    } while (input != 0)
+}
+
+fun pokémonMenu(): Int {
+    print("""
+ > ----------------------------------
+ >               _ - - - _
+             - '          ' -
+            -                 -
+           - - - - - - - - - - - 
+ > |        POKÉMON DAYCARE APP         |
+ > |      - - - - - (O) - - - - -       |
+           -                   -
+            -                 -
+              - _         _ -
+                 ' - - - '
+ > ----------------------------------
+ > | POKÉMON MENU                       |
+ > |   1) Add a Pokémon                 |
+ > |   2) List Pokémons                 |
+ > |   3) Update a Pokémon              |
+ > |   4) Delete a Pokémon              |
+ > |   5) Archive a Pokémon             |
+ > |   6) Search by content             |
+ > ----------------------------------
+ > |   0) Exit                          |
+ > ----------------------------------
+ > ==>> """.trimMargin(">"))
+    return readNextInt("==>> ")
+}
+
+fun runPokémonMenu (){
+    var input : Int
+    do {
+        input = pokémonMenu()
+        when(input) {
             1 -> addPokemon()
             2 -> listPokemons()
             3 -> updatePokemon()
             4 -> deletePokemon()
             5 -> archivePokemon()
             6 -> searchByContent()
-           10 -> addTrainer()
-           11 -> addPokemonToTrainer()
-           12 -> removePokemonFromTrainer()
-           13 -> getPokemonsForTrainers()
-           14 -> listTrainers()
-           15 -> updateTrainer()
-           16 -> deleteTrainer()
-           17 -> searchTrainerByName()
-           20 -> save()
-           21 -> load()
+            0 -> {}
+        }
+    } while (input != 0)
+}
+
+fun trainerMenu(): Int {
+    print("""
+ > ----------------------------------
+ >               _ - - - _
+             - '          ' -
+            -                 -
+           - - - - - - - - - - - 
+ > |        POKÉMON DAYCARE APP         |
+ > |      - - - - - (O) - - - - -       |
+           -                   -
+            -                 -
+              - _         _ -
+                 ' - - - '
+ > ----------------------------------
+ > | TRAINER MENU                       |
+ > |   1) Add a Trainer                 |
+ > |   2) List Trainers                 |
+ > |   3) Update a Trainer              |
+ > |   4) Delete a Trainer              |
+ > |   5) Search by content             |
+ > ----------------------------------
+ > |   0) Exit                          |
+ > ----------------------------------
+ > ==>> """.trimMargin(">"))
+    return readNextInt("==>> ")
+}
+
+fun pokémonTrainerMenu(): Int {
+    print("""
+ > ----------------------------------
+ >               _ - - - _
+             - '          ' -
+            -                 -
+           - - - - - - - - - - - 
+ > |        POKÉMON DAYCARE APP         |
+ > |      - - - - - (O) - - - - -       |
+           -                   -
+            -                 -
+              - _         _ -
+                 ' - - - '
+ > ----------------------------------
+ > | POKÉMONTRAINER MENU                       |
+
+ > |   11) Add Pokémon to Trainer       |
+ > |   12) Remove Pokémon from Trainer  |
+ > |   13) Update Session               |
+ > |   14) View Pokémon with a trainer  |
+ > |   15) Show Cost                    |
+ > ----------------------------------
+ > |   0) Exit                          |
+ > ----------------------------------
+ > ==>> """.trimMargin(">"))
+    return readNextInt("==>> ")
+}
+
+fun runTrainerMenu (){
+    var input : Int
+    do {
+        input = trainerMenu()
+        when(input) {
+            1 -> addPokemon()
+            2 -> addTrainer()
+            3 -> listTrainers()
+            4 -> updateTrainer()
+            5 -> deleteTrainer()
+            6 -> searchTrainerByName()
+            0 -> {}
+        }
+    } while (input != 0)
+}
+
+fun runPokémonTrainerMenu (){
+    var input : Int
+    do {
+        input = pokémonTrainerMenu()
+        when(input) {
+            11 -> addPokemonToTrainer()
+            12 -> removePokemonFromTrainer()
+            13 -> updatePokemonTrainer()
+            14 -> getPokemonsForTrainers()
+            15 -> showCost()
+             0 -> {}
         }
     } while (input != 0)
 }
@@ -292,6 +396,47 @@ fun getPokemonsForTrainers(){
     val pokemonsIds = pokemonTrainerService.getPokémonIdsForTrainer(id)
     if (pokemonsIds.isNotEmpty()){
         pokemonsIds.forEach { pokemonId -> println(pokemonService.findPokémonById(pokemonId)) }
+    }
+}
+
+fun updatePokemonTrainer(){
+    val trainerId = readNextInt("Enter Trainer ID:")
+    if (trainerService.findTrainerById(trainerId) != null) {
+        val pokemonId = readNextInt("Enter Pokémon ID:")
+        if (pokemonService.findPokémonById(pokemonId) != null) {
+            val isComplete = readNextBoolean("Is complete: ") ?: false
+            val isPaid = readNextBoolean("Is paid: ") ?: false
+
+            if (pokemonTrainerService.updatePokémonToTrainer(trainerId, pokemonId, isComplete, isPaid)) {
+                println("Updated")
+            }
+            else{
+                println("Pokémon is not linked to this Trainer")
+            }
+        }
+        else{
+            println("Pokémon not found")
+        }
+    } else {
+        println("Trainer not found")
+    }
+}
+
+fun showCost(){
+    val trainerId = readNextInt("Enter Trainer ID:")
+    val trainer = trainerService.findTrainerById(trainerId)
+    if (trainer != null) {
+        val pokemonId = readNextInt("Enter Pokémon ID:")
+        val pokemon = pokemonService.findPokémonById(pokemonId)
+        if (pokemon != null) {
+            val cost = pokemonTrainerService.calculateCost(trainer, pokemon)
+            println("Total cost: $cost")
+        }
+        else{
+            println("Pokémon not found")
+        }
+    } else {
+        println("Trainer not found")
     }
 }
 
