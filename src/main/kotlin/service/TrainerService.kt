@@ -41,4 +41,15 @@ class TrainerService (serializerType: Serializer) {
     fun searchTrainersByContent(content: String) = trainers
         .filter { trainer -> ((trainer.name.contains(content, ignoreCase = true)))
 }
+
+    fun load(){
+        val array = serializer.read(Array<Trainer>::class.java)
+        trainers = array.toCollection(ArrayList())
+        lastId = (trainers.maxOfOrNull { it.id }?:-1) + 1
+    }
+
+    fun store() {
+        serializer.write(trainers)
+
+    }
 }

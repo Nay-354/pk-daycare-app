@@ -33,7 +33,16 @@ fun main() {
 fun mainMenu(): Int {
     print("""
  > ----------------------------------
+ >               _ - - - _
+             - '          ' -
+            -                 -
+           - - - - - - - - - - - 
  > |        POKÉMON DAYCARE APP         |
+ > |      - - - - - (O) - - - - -       |
+           -                   -
+            -                 -
+              - _         _ -
+                 ' - - - '
  > ----------------------------------
  > | POKÉMON MENU                       |
  > |   1) Add a Pokémon                 |
@@ -53,6 +62,9 @@ fun mainMenu(): Int {
  > |   16) Delete a Trainer             |
  > |   17) Archive a Trainer            |
  > |   18) Search by content            |
+ > ----------------------------------
+ > |   20) Save                         |
+ > |   21) Load                         |
  > ----------------------------------
  > |   0) Exit                          |
  > ----------------------------------
@@ -79,6 +91,8 @@ fun runMenu (){
            15 -> updateTrainer()
            16 -> deleteTrainer()
            17 -> searchTrainerByName()
+           20 -> save()
+           21 -> load()
         }
     } while (input != 0)
 }
@@ -274,10 +288,30 @@ fun removePokemonFromTrainer(){
 }
 
 fun getPokemonsForTrainers(){
-    val id = readNextInt("Enter Note ID: ")
+    val id = readNextInt("Enter Trainer ID: ")
     val pokemonsIds = pokemonTrainerService.getPokémonIdsForTrainer(id)
     if (pokemonsIds.isNotEmpty()){
         pokemonsIds.forEach { pokemonId -> println(pokemonService.findPokémonById(pokemonId)) }
+    }
+}
+
+fun save(){
+    try {
+        pokemonService.store()
+        trainerService.store()
+        pokemonTrainerService.store()
+    } catch (e: Exception) {
+        System.err.println("Error writing to file: $e")
+    }
+}
+
+fun load() {
+    try {
+        pokemonService.load()
+        trainerService.load()
+        pokemonTrainerService.load()
+    } catch (e: Exception) {
+        System.err.println("Error reading from file: $e")
     }
 }
 

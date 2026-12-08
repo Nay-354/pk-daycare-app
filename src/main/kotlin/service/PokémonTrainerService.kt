@@ -32,5 +32,14 @@ class PokémonTrainerService (serializerType: Serializer) {
             .filter { it.trainerId == trainerId }
             .map { it.pokemonId }
     }
+
+    fun load(){
+        val array = serializer.read(Array<PokémonTrainer>::class.java)
+        pokémonTrainers = array.toCollection(ArrayList())
+    }
+
+    fun store() {
+        serializer.write(pokémonTrainers)
+    }
 }
 
